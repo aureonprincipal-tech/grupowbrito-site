@@ -1,0 +1,8 @@
+# prints de conferência (não fazem parte do site)
+_prints/
+
+# arquivos do computador e de ferramentas
+.claude/
+Thumbs.db
+desktop.ini
+.DS_Store

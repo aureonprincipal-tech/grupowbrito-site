@@ -1,0 +1,109 @@
+/* Quinta das Alamandas: entra depois do css/site.css e troca cores e letras.
+   Verde e ouro saem da logo oficial; a letra com serifa acompanha o desenho do nome. */
+:root{
+  --campo:#0C351B; --campo-2:#14462A; --ouro:#DEA219; --terra:#A9532B;
+  --paper:#FBF6EC; --mist:#F3ECDD; --line:#E2DAC6; --ink:#12261A; --muted:#55625A;
+  --night:#082613; --night2:#103A20;
+  --accent:var(--ouro); --accent-d:#C99212; --on-accent:#0C351B;
+  --display:'EB Garamond','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --mono:'Inter',Arial,sans-serif;
+}
+h1,h2,h3{font-stretch:normal;font-variant-numeric:lining-nums}
+h1 em,h2 em{font-style:italic;font-weight:400}
+.eyebrow{font-weight:600;font-size:12px;letter-spacing:.2em;color:var(--terra)}
+.sec-h{font-weight:500;font-size:clamp(36px,4.7vw,66px);line-height:1.03;letter-spacing:-.015em}
+.btn-main:hover{box-shadow:0 14px 28px -14px rgba(222,162,25,.9)}
+
+/* capa: junto com a faixa de números, fecha a primeira tela */
+.hero.q{min-height:calc(min(100svh,960px) - 150px)}
+.hero.q::after{background:linear-gradient(90deg,rgba(5,24,12,.88) 0%,rgba(5,24,12,.56) 44%,rgba(5,24,12,.04) 80%),linear-gradient(0deg,rgba(5,24,12,.62),rgba(5,24,12,0) 46%),linear-gradient(180deg,rgba(5,24,12,.58),rgba(5,24,12,0) 24%)}
+.hero.q .logo{width:clamp(200px,20vw,290px);height:auto}
+.hero.q h1{font-size:clamp(40px,4.9vw,72px);font-weight:500;font-stretch:normal;line-height:1.02;letter-spacing:-.015em;max-width:none;margin-top:clamp(18px,3vh,30px)}
+.hero.q h1 em{display:block;color:var(--ouro)}
+.hero.q .lead{max-width:42ch}
+
+.nums{background:var(--campo);color:#fff;min-height:150px;display:flex;align-items:center}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-top:28px;padding-bottom:30px}
+.nums .wrap>div{border-top:2px solid var(--ouro);padding-top:14px}
+.nums b{display:block;font:500 clamp(34px,3.6vw,50px)/1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+.nums small{font-size:.5em}
+.nums span{display:block;margin-top:6px;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.8)}
+
+/* o lugar */
+.lugar .duo{grid-template-columns:1.1fr .9fr}
+.lugar figure{aspect-ratio:4/5;max-height:min(640px,72vh)}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;max-width:52ch}
+.facts li{position:relative;padding-left:24px}
+.facts li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--ouro)}
+
+/* o clube */
+.band-white{background:#fff}
+.clube-head{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:end}
+.itens{list-style:none;margin:0;padding:0;columns:3;column-gap:26px;font-size:15.5px;font-weight:500}
+.itens li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line)}
+.mosaic{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,22vh,210px);gap:12px;margin-top:clamp(24px,4vh,36px)}
+.mosaic figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--campo)}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.mosaic figure:hover img{transform:scale(1.03)}
+.m1{grid-column:span 6;grid-row:span 2}
+.m2,.m3,.m4,.m5{grid-column:span 3}
+.mosaic .tag-ilu{right:14px;bottom:12px}
+
+/* por que o Quinta */
+.band-campo{background:var(--campo);color:#fff}
+.band-campo .eyebrow{color:var(--ouro)}
+.band-campo .intro{color:rgba(255,255,255,.84)}
+.band-campo .btn{margin-top:28px}
+.difs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.difs div{background:var(--campo-2);border-radius:var(--r);padding:24px}
+.difs b{display:block;font:500 clamp(34px,3.4vw,48px)/1 var(--display);color:var(--ouro);font-variant-numeric:lining-nums}
+.difs b small{font-size:.5em}
+.difs h3{font:600 18px/1.3 var(--body);letter-spacing:0;margin-top:14px}
+.difs p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.8);margin-top:6px}
+
+/* a obra */
+.obra-grid{display:grid;grid-template-columns:.78fr 1.2fr 1.2fr;gap:12px;height:clamp(300px,46vh,440px);margin-top:32px}
+.obra-grid figure{position:relative;border-radius:var(--r);overflow:hidden;background:var(--mist)}
+.obra-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.obra-grid figure:hover img{transform:scale(1.03)}
+.chip{position:absolute;left:12px;top:12px;font:600 12.5px/1 var(--body);padding:8px 11px;border-radius:999px;background:#fff;color:var(--ink)}
+.chip.ilu{background:rgba(8,38,19,.8);color:#fff}
+
+/* o vídeo */
+.filme .duo{grid-template-columns:.8fr 1.6fr}
+.filme video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);background:#000}
+
+/* fechamento */
+.fecho .duo{grid-template-columns:1.25fr .75fr}
+.fecho .logo{width:min(100%,400px);height:auto;justify-self:end}
+.fecho .fone{margin-top:18px;font-size:16px;color:rgba(255,255,255,.8)}
+.fecho .fone a{color:#fff;font-weight:600}
+
+@media (max-width:860px){
+  .nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+  .lugar .duo,.filme .duo,.fecho .duo{grid-template-columns:minmax(0,1fr)}
+  .lugar figure{aspect-ratio:4/3;max-height:none}
+  .clube-head{grid-template-columns:minmax(0,1fr)}
+  .itens{columns:2}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}
+  .m1{grid-column:span 2;grid-row:span 2}
+  .m2,.m3,.m4,.m5{grid-column:span 1}
+  .obra-grid{grid-template-columns:minmax(0,1fr);height:auto}
+  .obra-grid figure{aspect-ratio:4/3}
+  .fecho .logo{justify-self:start;width:240px;order:-1}
+}
+@media (max-width:760px){
+  .hero.q{min-height:min(calc(100svh - 120px),760px)}
+  .hero.q::after{background:linear-gradient(0deg,rgba(5,24,12,.92) 0%,rgba(5,24,12,.74) 48%,rgba(5,24,12,.3) 78%,rgba(5,24,12,.58) 100%)}
+}
+@media (max-width:420px){.difs{grid-template-columns:minmax(0,1fr)}}
+/* tela baixa de notebook (768 px de altura): a capa encolhe para os números continuarem na primeira tela */
+@media (min-width:861px) and (max-height:820px){
+  .hero.q .wrap{padding-top:calc(var(--head) + 18px);padding-bottom:36px}
+  .hero.q .logo{width:215px}
+  .hero.q h1{font-size:clamp(40px,4.3vw,58px);margin-top:16px}
+  .hero.q .lead{margin-top:16px}
+  .hero.q .acts{margin-top:22px}
+  .nums .wrap{padding-top:20px;padding-bottom:22px}
+  .nums b{font-size:40px}
+}
