@@ -44,7 +44,18 @@ Todos os botões de contato abrem o WhatsApp com a mensagem já escrita, aparece
 2. Mantenha o formato deitado e a largura perto de 2000 px, em JPG.
 3. Se a foto for real, e não perspectiva, troque também a etiqueta "Perspectiva ilustrativa" na página.
 
-Fotos do Quinta: `capa` (computador), `capa-celular` (celular e página do grupo), `clube-1` a `clube-5` (os capítulos do clube), `aerea`, `filme-capa` (capa do vídeo de 30 segundos), `monte-siao`, `obra-1` e `obra-2`.
+Vídeos e fotos da página do grupo (`index.html`):
+
+| Arquivo | Onde aparece |
+| --- | --- |
+| `film/home.mp4` e `film/home-celular.mp4` | Capa em movimento (19 segundos em loop): Quinta, Guarujá e Iron House, Jardim Imperial e Quinta de novo. O nome no canto troca junto (`data-cenas` no `index.html`, segundo em que cada projeto entra). |
+| `img/grupo/capa-home.jpg`, `capa-home-1600.jpg` e `capa-home-cel.jpg` | Foto da capa, que aparece na hora antes do vídeo. |
+| `film/venda.mp4` e `img/grupo/venda.jpg` | Quadro do Quinta em "À venda agora". |
+| `film/p-iron.mp4`, `p-jardim.mp4`, `p-cotia.mp4`, `p-cesario.mp4` | Cartões dos projetos, um por empreendimento. A capa parada de cada um é `img/grupo/p-*.jpg` (primeiro quadro do vídeo). |
+
+Os takes dos outros projetos saíram das melhores fotos e perspectivas que o grupo tem, com movimento de câmera suave. Quando houver vídeo de verdade (drone ou perspectiva nova), é só trocar o arquivo com o mesmo nome, e a capa parada junto.
+
+Fotos do Quinta: `capa` (computador), `capa-celular` (celular), `clube-1` a `clube-5` (os capítulos do clube), `aerea`, `filme-capa` (capa do vídeo de 30 segundos), `monte-siao`, `obra-1` e `obra-2`.
 
 Vídeos do Quinta, todos em `film/`:
 

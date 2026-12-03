@@ -104,8 +104,9 @@
   var conexao = navigator.connection || {};
   var poupa = !!conexao.saveData || /2g/.test(conexao.effectiveType || '');
 
-  /* 8. Vídeo da capa do Quinta: carrega depois da página e surge por cima da foto.
-     Celular em pé recebe o vídeo vertical. Menos movimento ou economia de dados: fica a foto. */
+  /* 8. Vídeo da capa: carrega depois da página e surge por cima da foto.
+     Celular em pé recebe o vídeo vertical. Menos movimento ou economia de dados: fica a foto.
+     Com data-cenas ("segundo|nome;segundo|nome"), o nome do projeto no canto troca junto com o vídeo. */
   var capa = doc.querySelector('.hero-video');
   if (capa && !calm && !poupa) {
     var carregaCapa = function () {
@@ -116,6 +117,22 @@
       toca(capa);
     };
     if (doc.readyState === 'complete') carregaCapa(); else window.addEventListener('load', carregaCapa);
+    var cenaEl = doc.querySelector('[data-cena]');
+    var cenas = (capa.getAttribute('data-cenas') || '').split(';').map(function (c) {
+      var p = c.split('|'); return { t: parseFloat(p[0]), nome: p[1] };
+    }).filter(function (c) { return c.nome; });
+    if (cenaEl && cenas.length) {
+      var cenaAgora = cenaEl.textContent, cenaT = 0;
+      capa.addEventListener('timeupdate', function () {
+        var nome = cenas[0].nome;
+        cenas.forEach(function (c) { if (capa.currentTime >= c.t) nome = c.nome; });
+        if (nome === cenaAgora) return;
+        cenaAgora = nome;
+        cenaEl.style.opacity = '0';
+        clearTimeout(cenaT);
+        cenaT = setTimeout(function () { cenaEl.textContent = nome; cenaEl.style.opacity = '1'; }, 250);
+      });
+    }
   }
 
   /* 9. Passeio pelo clube: a seção prende na tela e, com a rolagem, cada capítulo sobe por cima do anterior.
@@ -220,5 +237,36 @@
     });
     dlg.addEventListener('close', function () { dv.pause(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-fecha]')) dlg.close(); });
+  }
+
+  /* 11. Pilha de projetos da home: cada cartão prende no topo (CSS) e o seguinte sobe por cima.
+     Enquanto é coberto, o de baixo encolhe e escurece um pouco. O vídeo de cada cartão só toca
+     quando o cartão aparece e ainda não foi coberto. Menos movimento ou economia de dados: ficam as capas paradas. */
+  var pilha = doc.querySelector('[data-pilha]');
+  if (pilha) {
+    var cartas = [].slice.call(pilha.querySelectorAll('.pcard'));
+    var pPed = false;
+    var pDesenha = function () {
+      pPed = false;
+      var vh = window.innerHeight, preso = vh > 600;
+      /* altura sem o encolhimento (offsetHeight), para a conta não brigar com o próprio efeito */
+      var rs = cartas.map(function (c) { var t = c.getBoundingClientRect().top; return { top: t, bottom: t + c.offsetHeight, h: c.offsetHeight }; });
+      cartas.forEach(function (c, i) {
+        var r = rs[i], cob = 0;
+        if (preso && i + 1 < cartas.length) cob = Math.min(1, Math.max(0, (r.bottom - rs[i + 1].top) / r.h));
+        if (!calm) {
+          c.style.setProperty('--s', (1 - 0.06 * cob).toFixed(4));
+          c.style.setProperty('--d', (0.5 * cob).toFixed(3));
+        }
+        var v = c.querySelector('video');
+        if (!v || calm || poupa) return;
+        var ve = r.bottom > 0 && r.top < vh && cob < 0.96;
+        if (ve && v.paused) toca(v);
+        else if (!ve && !v.paused) v.pause();
+      });
+    };
+    pDesenha();
+    window.addEventListener('scroll', function () { if (!pPed) { pPed = true; requestAnimationFrame(pDesenha); } }, { passive: true });
+    window.addEventListener('resize', pDesenha);
   }
 })();

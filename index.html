@@ -42,19 +42,25 @@
 </header>
 
 <main>
-  <!-- 1. Capa. O vídeo é o voo sobre o Jardim Imperial (perspectiva do projeto). -->
+  <!-- 1. Capa. A foto aparece na hora e o vídeo surge por cima depois que a página carrega (js/site.js, parte 8).
+       O vídeo passa pelos projetos: Quinta das Alamandas, Guarujá e Iron House, Jardim Imperial e Quinta de novo.
+       data-cenas: segundo em que cada projeto entra no vídeo e o nome que aparece no canto (troca sozinho). -->
   <section class="hero" aria-label="Apresentação">
-    <video class="hero-media" autoplay muted loop playsinline preload="metadata" poster="img/grupo/hero-capa.jpg" aria-hidden="true"><source src="film/voo.mp4" type="video/mp4"></video>
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="img/grupo/capa-home-cel.jpg">
+      <img class="hero-media" src="img/grupo/capa-home.jpg" srcset="img/grupo/capa-home-1600.jpg 1600w, img/grupo/capa-home.jpg 2400w" sizes="100vw" alt="Casal caminhando sob ipês amarelos no clube do Quinta das Alamandas" width="2400" height="1350" fetchpriority="high">
+    </picture>
+    <video class="hero-media hero-video" muted playsinline loop preload="none" aria-hidden="true" data-play data-capa="film/home.mp4" data-capa-cel="film/home-celular.mp4" data-cenas="0|Quinta das Alamandas, Monte Sião;3.375|Iron House, Guarujá;10.875|Jardim Imperial, Ouro Fino;14.625|Quinta das Alamandas, Monte Sião"></video>
     <div class="wrap" data-enter>
       <p class="eyebrow">Grupo WBrito · desde 1990</p>
-      <h1>Loteamentos, chácaras e lofts em SP e MG</h1>
+      <h1><span class="ln"><span>Loteamentos,</span></span> <span class="ln"><span>chácaras e lofts</span></span> <span class="ln"><span>em SP e MG</span></span></h1>
       <p class="lead">Do Sul de Minas ao litoral paulista, bairros e prédios feitos junto com os donos da terra.</p>
       <div class="acts">
         <a class="btn btn-main" href="quinta-das-alamandas/index.html">Conhecer o Quinta das Alamandas</a>
         <a class="btn btn-ghost" href="#projetos">Ver os projetos</a>
       </div>
     </div>
-    <span class="tag-ilu"><span class="so-pc">Jardim Imperial, Ouro Fino · </span>Perspectiva ilustrativa</span>
+    <span class="tag-ilu"><span class="so-pc"><span data-cena>Quinta das Alamandas, Monte Sião</span> · </span>Perspectiva ilustrativa</span>
   </section>
 
   <!-- 2. À venda agora: o Quinta é o único produto catalogado por enquanto.
@@ -78,14 +84,16 @@
         </div>
       </div>
       <a class="venda-foto reveal" href="quinta-das-alamandas/index.html" aria-label="Conhecer o Quinta das Alamandas">
-        <img src="img/quinta/capa-celular.jpg" alt="Família em piquenique sob um ipê amarelo no clube do Quinta das Alamandas" loading="lazy">
+        <!-- Momentos no clube do Quinta (film/venda.mp4): toca só quando aparece na tela -->
+        <video data-play muted loop playsinline preload="none" poster="img/grupo/venda.jpg" aria-hidden="true"><source src="film/venda.mp4" type="video/mp4"></video>
         <span class="pill">Obra em andamento</span>
         <span class="tag-ilu">Perspectiva ilustrativa</span>
       </a>
     </div>
   </section>
 
-  <!-- 3. Projetos do grupo: vitrine de animações e perspectivas, sem ficha de produto -->
+  <!-- 3. Projetos do grupo: um cartão por projeto, um sobe por cima do outro com a rolagem (js/site.js, parte 11).
+       Vitrine de vídeos e perspectivas, sem ficha de produto. Cada vídeo em film/p-*.mp4, a capa parada em img/grupo/p-*.jpg. -->
   <section class="screen band-ink" id="projetos" aria-labelledby="h-proj">
     <div class="wrap">
       <div class="proj-head">
@@ -98,11 +106,47 @@
           <a class="btn btn-main" data-msg="Olá! Vim pelo site do Grupo WBrito e quero saber dos próximos lançamentos." data-assunto="Próximos lançamentos" href="mailto:contato@grupowbrito.com.br?subject=Pr%C3%B3ximos%20lan%C3%A7amentos">Quero saber dos lançamentos</a>
         </div>
       </div>
-      <div class="proj">
-        <figure class="p1 reveal"><video data-play muted loop playsinline preload="none" poster="img/grupo/iron-voo.jpg" aria-label="Animação do Iron House, no Guarujá"><source src="film/iron.mp4" type="video/mp4"></video><span class="ptag">Iron House<span class="so-pc"> · Guarujá, SP</span></span></figure>
-        <figure class="reveal"><img src="img/grupo/jardim-imperial.jpg" alt="Área de lazer do Jardim Imperial vista de cima" loading="lazy"><span class="ptag">Jardim Imperial<span class="so-pc"> · Ouro Fino, MG</span></span></figure>
-        <figure class="reveal"><img src="img/grupo/dream-house.jpg" alt="Casas do Dream House em Cotia" loading="lazy"><span class="ptag">Dream House<span class="so-pc"> · Cotia, SP</span></span></figure>
-        <figure class="reveal"><img src="img/grupo/dream-work.jpg" alt="Praça arborizada com lago do Dream Work" loading="lazy"><span class="ptag">Dream Work<span class="so-pc"> · Cesário Lange, SP</span></span></figure>
+      <div class="pilha" data-pilha>
+        <article class="pcard" style="--i:0">
+          <video muted loop playsinline preload="none" poster="img/grupo/p-iron.jpg" aria-label="O Iron House na cidade e a praia do Guarujá"><source src="film/p-iron.mp4" type="video/mp4"></video>
+          <div class="pc-txt">
+            <span class="pc-k">01 / 04 · Guarujá, SP</span>
+            <h3>Iron House</h3>
+            <p>Prédio de lofts no litoral paulista.</p>
+            <a class="go" data-msg="Olá! Vim pelo site do Grupo WBrito e quero saber do Iron House, no Guarujá." data-assunto="Iron House" href="mailto:contato@grupowbrito.com.br?subject=Iron%20House">Quero saber do Iron House</a>
+          </div>
+          <span class="tag-ilu">Perspectiva ilustrativa</span>
+        </article>
+        <article class="pcard" style="--i:1">
+          <video muted loop playsinline preload="none" poster="img/grupo/p-jardim.jpg" aria-label="O Jardim Imperial visto de cima e a área de lazer do projeto"><source src="film/p-jardim.mp4" type="video/mp4"></video>
+          <div class="pc-txt">
+            <span class="pc-k">02 / 04 · Ouro Fino, MG</span>
+            <h3>Jardim Imperial</h3>
+            <p>Loteamento com clube de lazer no Sul de Minas.</p>
+            <a class="go" data-msg="Olá! Vim pelo site do Grupo WBrito e quero saber do Jardim Imperial, em Ouro Fino." data-assunto="Jardim Imperial" href="mailto:contato@grupowbrito.com.br?subject=Jardim%20Imperial">Quero saber do Jardim Imperial</a>
+          </div>
+          <span class="tag-ilu">Perspectiva ilustrativa</span>
+        </article>
+        <article class="pcard" style="--i:2">
+          <video muted loop playsinline preload="none" poster="img/grupo/p-cotia.jpg" aria-label="Casas do Dream House em Cotia"><source src="film/p-cotia.mp4" type="video/mp4"></video>
+          <div class="pc-txt">
+            <span class="pc-k">03 / 04 · Cotia, SP</span>
+            <h3>Dream House</h3>
+            <p>Casas na Grande São Paulo.</p>
+            <a class="go" data-msg="Olá! Vim pelo site do Grupo WBrito e quero saber do Dream House, em Cotia." data-assunto="Dream House" href="mailto:contato@grupowbrito.com.br?subject=Dream%20House">Quero saber do Dream House</a>
+          </div>
+          <span class="tag-ilu">Perspectiva ilustrativa</span>
+        </article>
+        <article class="pcard" style="--i:3">
+          <video muted loop playsinline preload="none" poster="img/grupo/p-cesario.jpg" aria-label="Praça com lago e a Rodovia Castelo Branco, no Dream Work"><source src="film/p-cesario.mp4" type="video/mp4"></video>
+          <div class="pc-txt">
+            <span class="pc-k">04 / 04 · Cesário Lange, SP</span>
+            <h3>Dream Work</h3>
+            <p>Áreas industriais junto à Rodovia Castelo Branco.</p>
+            <a class="go" data-msg="Olá! Vim pelo site do Grupo WBrito e quero saber do Dream Work, em Cesário Lange." data-assunto="Dream Work" href="mailto:contato@grupowbrito.com.br?subject=Dream%20Work">Quero saber do Dream Work</a>
+          </div>
+          <span class="tag-ilu">Imagens ilustrativas</span>
+        </article>
       </div>
     </div>
   </section>
