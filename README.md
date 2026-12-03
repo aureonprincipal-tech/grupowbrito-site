@@ -44,29 +44,30 @@ Todos os botões de contato abrem o WhatsApp com a mensagem já escrita, aparece
 2. Mantenha o formato deitado e a largura perto de 2000 px, em JPG.
 3. Se a foto for real, e não perspectiva, troque também a etiqueta "Perspectiva ilustrativa" na página.
 
-Fotos do Quinta: `alameda` (capa), `quiosque`, `quadra`, `playground`, `praca`, `trilha`, `aerea`, `lotes` (capa do vídeo), `monte-siao`, `obra-1` e `obra-2`.
+Fotos do Quinta: `capa` (computador), `capa-celular` (celular e página do grupo), `quiosque`, `gourmet`, `playground`, `beach-tennis`, `pet`, `salao`, `brinquedoteca`, `academia`, `quadra`, `aerea`, `filme-capa` (capa do vídeo), `monte-siao`, `obra-1` e `obra-2`. O vídeo do clube é `film/quinta.mp4`.
+
+Toda imagem ilustrativa do Quinta precisa do aviso do rodapé: "Imagens meramente ilustrativas. Perspectiva artística do projeto: pessoas, móveis e paisagismo são sugestão e podem mudar."
 
 ## Logo do Quinta
 
 A logo oficial em vetor fica em `img/quinta/`. Nas páginas, os pontos onde ela entra estão marcados com o comentário `LOGO-QUINTA`.
 
-## Onde o site fica no ar
+## Prévia para aprovação
 
-- O código fica neste repositório do GitHub.
-- O site é publicado pela Cloudflare Pages, ligada a este repositório. Cada mudança enviada para a branch `main` vai para o ar sozinha em cerca de 1 minuto.
-- Antes do domínio oficial, o site abre no endereço `NOME-DO-PROJETO.pages.dev` que a Cloudflare cria.
-- Configuração do projeto na Cloudflare: sem framework, sem comando de montagem e com a raiz do repositório como pasta de saída.
+Enquanto o domínio não vira, o site fica em `https://aureonprincipal-tech.github.io/grupowbrito-site/`, pelo GitHub Pages deste repositório. Cada mudança enviada para a branch `main` atualiza a prévia em um ou dois minutos.
 
-Todos os caminhos do site são relativos, então ele funciona no endereço de teste, no domínio oficial ou em outra hospedagem, sem mudar nada.
+As duas páginas estão marcadas com `noindex` (o Google não lista a prévia), e a imagem de compartilhamento aponta para o endereço da prévia. Os pontos estão marcados com o comentário `PREVIA`.
+
+Todos os caminhos do site são relativos, então ele funciona na prévia, no domínio oficial ou em outra hospedagem, sem mudar nada.
 
 ## Ligar o domínio
 
-Só no dia da virada:
+A hospedagem definitiva (Vercel ou Cloudflare Pages) é escolhida no dia da virada. As duas leem este mesmo repositório, sem comando de montagem e com a raiz como pasta de saída.
 
-1. Adicione `grupowbrito.com.br` na Cloudflare, no plano grátis. Ela copia os registros que já existem.
-2. Confira se vieram os registros do e-mail: MX, TXT do SPF, `mail` e `webmail`. Sem eles os e-mails param de chegar.
-3. No Registro.br, troque os servidores DNS pelos dois que a Cloudflare informar.
-4. No projeto da Pages, em "Custom domains", cadastre `grupowbrito.com.br` e `www.grupowbrito.com.br`.
+1. Nas duas páginas, nos pontos `PREVIA`: apague a linha do `noindex` e volte `og:url` e `og:image` para `https://grupowbrito.com.br/`.
+2. Ligue este repositório à hospedagem escolhida e cadastre `grupowbrito.com.br` e `www.grupowbrito.com.br` nela.
+3. Aponte o domínio como a hospedagem pedir. Na Vercel, troca só o registro do endereço principal e o do `www`. Na Cloudflare, o DNS inteiro vai para lá.
+4. Em qualquer caso, os registros do e-mail (MX, TXT do SPF, `mail` e `webmail`) precisam continuar iguais. Sem eles os e-mails param de chegar.
 5. Espere o cadeado (HTTPS) ativar e teste as duas páginas e um botão de contato.
 
 ## Antes de cada publicação

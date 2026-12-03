@@ -6,14 +6,16 @@
 <title>Quinta das Alamandas | Mini chácaras em Monte Sião, MG</title>
 <meta name="description" content="Mini chácaras em Monte Sião, MG, com clube de lazer e obra em andamento. Loteamento registrado, um empreendimento do Grupo WBrito.">
 <link rel="canonical" href="https://grupowbrito.com.br/quinta-das-alamandas/">
+<!-- PREVIA: tirar o noindex e voltar og:url e og:image para grupowbrito.com.br no dia da virada -->
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0C351B">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Grupo WBrito">
 <meta property="og:title" content="Quinta das Alamandas | Mini chácaras em Monte Sião, MG">
 <meta property="og:description" content="Mini chácaras com clube de lazer em Monte Sião, MG. A vida floresce aqui.">
-<meta property="og:url" content="https://grupowbrito.com.br/quinta-das-alamandas/">
-<meta property="og:image" content="https://grupowbrito.com.br/quinta-das-alamandas/share.jpg">
+<meta property="og:url" content="https://aureonprincipal-tech.github.io/grupowbrito-site/quinta-das-alamandas/">
+<meta property="og:image" content="https://aureonprincipal-tech.github.io/grupowbrito-site/quinta-das-alamandas/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -43,7 +45,10 @@
 <main>
   <!-- 1. Capa -->
   <section class="hero q" aria-label="Quinta das Alamandas">
-    <img class="hero-media" src="../img/quinta/alameda.jpg" alt="Alameda com ipês amarelos e paisagismo no Quinta das Alamandas" width="2000" height="1116" fetchpriority="high">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="../img/quinta/capa-celular.jpg">
+      <img class="hero-media" src="../img/quinta/capa.jpg" alt="Família em piquenique no jardim, sob um ipê amarelo, no Quinta das Alamandas" width="2400" height="1018" fetchpriority="high">
+    </picture>
     <div class="wrap" data-enter>
       <!-- LOGO-QUINTA: logo oficial em vetor, versão para fundo escuro -->
       <img class="logo" src="../img/quinta/logo-completa-negativa.svg" alt="Quinta das Alamandas, a vida floresce aqui" width="1286" height="809">
@@ -106,11 +111,15 @@
         </ul>
       </div>
       <div class="mosaic">
-        <figure class="m1 reveal"><img src="../img/quinta/quiosque.jpg" alt="Quiosque com churrasqueira e mesas entre ipês amarelos" loading="lazy"><span class="tag-ilu">Perspectivas ilustrativas</span></figure>
-        <figure class="m2 reveal"><img src="../img/quinta/quadra.jpg" alt="Mini quadra poliesportiva com alambrado" loading="lazy"></figure>
-        <figure class="m3 reveal"><img src="../img/quinta/playground.jpg" alt="Playground com circuito de madeira na areia" loading="lazy"></figure>
-        <figure class="m4 reveal"><img src="../img/quinta/praca.jpg" alt="Praça com bancos, ipês e palmeira" loading="lazy"></figure>
-        <figure class="m5 reveal"><img src="../img/quinta/trilha.jpg" alt="Trilha do pomar entre as árvores" loading="lazy"></figure>
+        <figure class="m1 reveal"><img src="../img/quinta/quiosque.jpg" alt="Família almoçando no quiosque com churrasqueira, entre ipês amarelos" loading="lazy"><span class="tag-ilu">Perspectivas ilustrativas</span></figure>
+        <figure class="m2 reveal"><img src="../img/quinta/gourmet.jpg" alt="Amigos à mesa no espaço gourmet, com bancada e churrasqueira" loading="lazy"></figure>
+        <figure class="m3 reveal"><img src="../img/quinta/playground.jpg" alt="Crianças brincando no playground de madeira na areia" loading="lazy"></figure>
+        <figure class="m4 reveal"><img src="../img/quinta/beach-tennis.jpg" alt="Partida de beach tennis na quadra de areia" loading="lazy"></figure>
+        <figure class="m5 reveal"><img src="../img/quinta/pet.jpg" alt="Família brincando com o cachorro no espaço pet cercado" loading="lazy"></figure>
+        <figure class="m6 reveal"><img src="../img/quinta/salao.jpg" alt="Aniversário em família no salão de festas" loading="lazy"></figure>
+        <figure class="m7 reveal"><img src="../img/quinta/brinquedoteca.jpg" alt="Crianças brincando na brinquedoteca com tatame colorido" loading="lazy"></figure>
+        <figure class="m8 reveal"><img src="../img/quinta/academia.jpg" alt="Moradores se exercitando na academia ao ar livre" loading="lazy"></figure>
+        <figure class="m9 reveal"><img src="../img/quinta/quadra.jpg" alt="Jogo na mini quadra poliesportiva com alambrado" loading="lazy"></figure>
       </div>
     </div>
   </section>
@@ -141,7 +150,7 @@
       <div class="obra-grid">
         <figure class="reveal"><img src="../img/quinta/obra-1.jpg" alt="Rua aberta com guias assentadas na obra do Quinta das Alamandas" loading="lazy"><span class="chip">Foto real</span></figure>
         <figure class="reveal"><img src="../img/quinta/obra-2.jpg" alt="Rua do loteamento em obras, com mata ao fundo" loading="lazy"><span class="chip">Foto real</span></figure>
-        <figure class="reveal"><img src="../img/quinta/aerea.jpg" alt="Vista aérea da quadra e do clube cercados de árvores" loading="lazy"><span class="chip ilu">Perspectiva ilustrativa</span></figure>
+        <figure class="reveal"><img src="../img/quinta/aerea.jpg" alt="Vista aérea do clube, da quadra e das ruas do loteamento" loading="lazy"><span class="chip ilu">Perspectiva ilustrativa</span></figure>
       </div>
     </div>
   </section>
@@ -152,9 +161,9 @@
       <div>
         <span class="eyebrow">O projeto em vídeo</span>
         <h2 class="sec-h" id="h-filme">Um passeio pelo clube</h2>
-        <p class="intro">Veja em poucos segundos como o projeto foi pensado.</p>
+        <p class="intro">Em 30 segundos, o clube como foi pensado: da entrada ao salão de festas.</p>
       </div>
-      <video controls playsinline preload="none" poster="../img/quinta/lotes.jpg" aria-label="Vídeo ilustrativo do projeto do Quinta das Alamandas"><source src="../film/quinta.mp4" type="video/mp4"></video>
+      <video controls playsinline preload="none" poster="../img/quinta/filme-capa.jpg" aria-label="Vídeo ilustrativo do projeto do Quinta das Alamandas"><source src="../film/quinta.mp4" type="video/mp4"></video>
     </div>
   </section>
 
@@ -177,7 +186,7 @@
 <footer class="foot">
   <div class="wrap">
     <a href="../index.html" aria-label="Grupo WBrito, início"><img src="../img/logo-wbrito-branco.png" alt="WBrito urbanismo e sustentabilidade" width="640" height="201" loading="lazy"></a>
-    <p class="note">Loteamento Quinta das Alamandas, registrado sob o R-7 da matrícula nº 13.092 do Registro de Imóveis de Monte Sião, MG. Imagens e vídeo meramente ilustrativos. Perspectiva artística do projeto, que pode sofrer alterações. Título de Capital Nacional da Moda Tricô: Lei nº 14.699, de 2023.</p>
+    <p class="note">Loteamento Quinta das Alamandas, registrado sob o R-7 da matrícula nº 13.092 do Registro de Imóveis de Monte Sião, MG. Imagens meramente ilustrativas. Perspectiva artística do projeto: pessoas, móveis e paisagismo são sugestão e podem mudar. Título de Capital Nacional da Moda Tricô: Lei nº 14.699, de 2023.</p>
     <p>Um empreendimento Grupo WBrito · © 2026</p>
   </div>
 </footer>

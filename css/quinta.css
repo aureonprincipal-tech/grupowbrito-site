@@ -46,7 +46,7 @@ h1 em,h2 em{font-style:italic;font-weight:400}
 .mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .mosaic figure:hover img{transform:scale(1.03)}
 .m1{grid-column:span 6;grid-row:span 2}
-.m2,.m3,.m4,.m5{grid-column:span 3}
+.m2,.m3,.m4,.m5,.m6,.m7,.m8,.m9{grid-column:span 3}
 .mosaic .tag-ilu{right:14px;bottom:12px}
 
 /* por que o Quinta */
@@ -87,7 +87,7 @@ h1 em,h2 em{font-style:italic;font-weight:400}
   .itens{columns:2}
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:140px}
   .m1{grid-column:span 2;grid-row:span 2}
-  .m2,.m3,.m4,.m5{grid-column:span 1}
+  .m2,.m3,.m4,.m5,.m6,.m7,.m8,.m9{grid-column:span 1}
   .obra-grid{grid-template-columns:minmax(0,1fr);height:auto}
   .obra-grid figure{aspect-ratio:4/3}
   .fecho .logo{justify-self:start;width:240px;order:-1}
