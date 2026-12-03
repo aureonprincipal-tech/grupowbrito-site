@@ -51,7 +51,8 @@ Vídeos e fotos da página do grupo (`index.html`):
 | `film/home.mp4` e `film/home-celular.mp4` | Capa em movimento (19 segundos em loop): Quinta, Guarujá e Iron House, Jardim Imperial e Quinta de novo. O nome no canto troca junto (`data-cenas` no `index.html`, segundo em que cada projeto entra). |
 | `img/grupo/capa-home.jpg`, `capa-home-1600.jpg` e `capa-home-cel.jpg` | Foto da capa, que aparece na hora antes do vídeo. |
 | `film/venda.mp4` e `img/grupo/venda.jpg` | Quadro do Quinta em "À venda agora". |
-| `film/p-iron.mp4`, `p-jardim.mp4`, `p-cotia.mp4`, `p-cesario.mp4` | Cartões dos projetos, um por empreendimento. A capa parada de cada um é `img/grupo/p-*.jpg` (primeiro quadro do vídeo). |
+| `film/p-iron.mp4` e `p-jardim.mp4` | Cartões dos projetos, um por empreendimento. A capa parada de cada um é `img/grupo/p-*.jpg` (primeiro quadro do vídeo). |
+| `img/grupo/p-vgp.jpg` | Cartão do Les Terrasses de la Rivière (Vargem Grande Paulista). Por enquanto é uma foto parada, tirada do vídeo que o cliente mandou. Quando chegar o take refeito, salvar como `film/p-vgp.mp4`, trocar a foto pelo primeiro quadro dele e trocar o `<img>` do cartão por `<video>` (o comentário `PROVISORIO` no `index.html` mostra como). |
 
 Os takes dos outros projetos saíram das melhores fotos e perspectivas que o grupo tem, com movimento de câmera suave. Quando houver vídeo de verdade (drone ou perspectiva nova), é só trocar o arquivo com o mesmo nome, e a capa parada junto.
 

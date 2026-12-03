@@ -124,8 +124,8 @@ a:hover .go::after,a.go:hover::after{transform:translateX(4px)}
 .pcard{--top:calc(var(--head) + 14px + var(--i,0) * 14px);position:sticky;top:var(--top);isolation:isolate;display:flex;align-items:flex-start;height:min(calc(100svh - var(--head) - 96px),760px);min-height:420px;border-radius:var(--r);overflow:hidden;background:var(--night2);color:#fff;transform-origin:50% 0;transform:scale(var(--s,1));box-shadow:0 -18px 40px -24px rgba(0,0,0,.7)}
 /* o espaço entre cartões fica em cima do seguinte: margem embaixo empurraria os cartões presos para cima no fim da pilha */
 .pcard+.pcard{margin-top:clamp(40px,14vh,140px)}
-.pcard video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.pcard:hover video{transform:scale(1.03)}
+.pcard video,.pcard>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover video,.pcard:hover>img{transform:scale(1.03)}
 .pcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,14,11,.84) 0%,rgba(9,14,11,.42) 34%,rgba(9,14,11,0) 58%),linear-gradient(90deg,rgba(9,14,11,.4),rgba(9,14,11,0) 55%)}
 .pcard::after{content:"";position:absolute;inset:0;z-index:2;background:#000;opacity:var(--d,0);pointer-events:none}
 .pc-txt{padding:clamp(22px,3.4vw,48px)}
