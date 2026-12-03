@@ -47,21 +47,24 @@
   <section class="hero q" aria-label="Quinta das Alamandas">
     <picture>
       <source media="(max-aspect-ratio: 1/1)" srcset="../img/quinta/capa-celular.jpg">
-      <img class="hero-media" src="../img/quinta/capa.jpg" alt="Família em piquenique no jardim, sob um ipê amarelo, no Quinta das Alamandas" width="2400" height="1018" fetchpriority="high">
+      <img class="hero-media" src="../img/quinta/capa.jpg" srcset="../img/quinta/capa-1600.jpg 1600w, ../img/quinta/capa.jpg 2400w" sizes="100vw" alt="Família em piquenique no jardim, sob um ipê amarelo, no Quinta das Alamandas" width="2400" height="1018" fetchpriority="high">
     </picture>
+    <!-- Vídeo da capa: entra por cima da foto depois que a página carrega (js/site.js, parte 8).
+         Tela deitada: film/capa.mp4. Celular em pé: film/capa-celular.mp4. Quem pediu menos movimento ou economia de dados fica com a foto. -->
+    <video class="hero-media hero-video" muted playsinline loop preload="none" aria-hidden="true" data-play data-capa="../film/capa.mp4" data-capa-cel="../film/capa-celular.mp4"></video>
     <div class="wrap" data-enter>
       <!-- LOGO-QUINTA: logo oficial em vetor, versão para fundo escuro -->
       <img class="logo" src="../img/quinta/logo-completa-negativa.svg" alt="Quinta das Alamandas, a vida floresce aqui" width="1286" height="809">
-      <h1>Mini chácaras com clube <em>em Monte Sião, MG</em></h1>
+      <h1><span class="ln"><span>Mini chácaras com clube</span></span> <em class="ln"><span>em Monte Sião, MG</span></em></h1>
       <p class="lead">Seu pedaço de campo num loteamento registrado, com lazer para a família toda e obra em andamento.</p>
       <div class="acts">
         <a class="btn btn-main" data-msg="Olá! Vim pelo site e quero conhecer as condições do Quinta das Alamandas, em Monte Sião." data-assunto="Quinta das Alamandas" href="mailto:contato@grupowbrito.com.br?subject=Quinta%20das%20Alamandas">Quero conhecer as condições</a>
-        <a class="btn btn-ghost" href="#clube">Ver o clube</a>
+        <a class="btn btn-ghost" href="../film/quinta.mp4" data-filme><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Assistir ao vídeo</a>
       </div>
     </div>
     <span class="tag-ilu">Perspectiva ilustrativa</span>
   </section>
-  <div class="nums">
+  <div class="nums" data-in>
     <div class="wrap">
       <div><b>273<small> m²</small></b><span>média dos lotes</span></div>
       <div><b>100<small> km</small></b><span>de Campinas, aproximadamente</span></div>
@@ -87,39 +90,35 @@
     </div>
   </section>
 
-  <!-- 3. O clube. Lista confirmada pela WBrito em 01/12/2026. -->
-  <section class="screen band-white" id="clube" aria-labelledby="h-clube">
-    <div class="wrap">
-      <div class="clube-head">
+  <!-- 3. O clube: passeio em 5 capítulos (js/site.js, parte 9). Lista confirmada pela WBrito em 01/12/2026:
+       os 12 itens estão nos títulos dos capítulos (11) e no texto de abertura (paisagismo com alamandas).
+       Cada capítulo tem a foto (img/quinta/clube-N.jpg) e o vídeo de 5 segundos (film/clube-N.mp4). -->
+  <section class="tour" id="clube" aria-labelledby="h-clube" data-tour>
+    <div class="tour-box">
+      <div class="wrap tour-head">
         <div>
           <span class="eyebrow">O clube</span>
           <h2 class="sec-h" id="h-clube">Um clube inteiro a poucos passos do seu lote</h2>
         </div>
-        <ul class="itens">
-          <li>Quiosques com churrasqueira</li>
-          <li>Espaço gourmet</li>
-          <li>Salão de festas</li>
-          <li>Brinquedoteca</li>
-          <li>Playground</li>
-          <li>Mini quadra poliesportiva</li>
-          <li>Beach tennis</li>
-          <li>Academia ao ar livre</li>
-          <li>Espaço pet</li>
-          <li>Espaço zen</li>
-          <li>Trilha do pomar</li>
-          <li>Paisagismo com alamandas</li>
-        </ul>
+        <p class="intro">Doze itens de lazer no projeto, com paisagismo de alamandas.</p>
       </div>
-      <div class="mosaic">
-        <figure class="m1 reveal"><img src="../img/quinta/quiosque.jpg" alt="Família almoçando no quiosque com churrasqueira, entre ipês amarelos" loading="lazy"><span class="tag-ilu">Perspectivas ilustrativas</span></figure>
-        <figure class="m2 reveal"><img src="../img/quinta/gourmet.jpg" alt="Amigos à mesa no espaço gourmet, com bancada e churrasqueira" loading="lazy"></figure>
-        <figure class="m3 reveal"><img src="../img/quinta/playground.jpg" alt="Crianças brincando no playground de madeira na areia" loading="lazy"></figure>
-        <figure class="m4 reveal"><img src="../img/quinta/beach-tennis.jpg" alt="Partida de beach tennis na quadra de areia" loading="lazy"></figure>
-        <figure class="m5 reveal"><img src="../img/quinta/pet.jpg" alt="Família brincando com o cachorro no espaço pet cercado" loading="lazy"></figure>
-        <figure class="m6 reveal"><img src="../img/quinta/salao.jpg" alt="Aniversário em família no salão de festas" loading="lazy"></figure>
-        <figure class="m7 reveal"><img src="../img/quinta/brinquedoteca.jpg" alt="Crianças brincando na brinquedoteca com tatame colorido" loading="lazy"></figure>
-        <figure class="m8 reveal"><img src="../img/quinta/academia.jpg" alt="Moradores se exercitando na academia ao ar livre" loading="lazy"></figure>
-        <figure class="m9 reveal"><img src="../img/quinta/quadra.jpg" alt="Jogo na mini quadra poliesportiva com alambrado" loading="lazy"></figure>
+      <div class="wrap tour-main">
+        <div class="tour-stage">
+          <figure class="tour-pic" data-video="../film/clube-1.mp4"><img src="../img/quinta/clube-1.jpg" alt="Família almoçando no quiosque com churrasqueira, no meio do jardim" width="960" height="540" loading="lazy"></figure>
+          <figure class="tour-pic" data-video="../film/clube-2.mp4"><img src="../img/quinta/clube-2.jpg" alt="Aniversário em família no salão de festas" width="960" height="540" loading="lazy"></figure>
+          <figure class="tour-pic" data-video="../film/clube-3.mp4"><img src="../img/quinta/clube-3.jpg" alt="Partida de beach tennis na quadra de areia" width="960" height="540" loading="lazy"></figure>
+          <figure class="tour-pic" data-video="../film/clube-4.mp4"><img src="../img/quinta/clube-4.jpg" alt="Crianças brincando no playground de areia" width="960" height="540" loading="lazy"></figure>
+          <figure class="tour-pic" data-video="../film/clube-5.mp4"><img src="../img/quinta/clube-5.jpg" alt="Família brincando com o cachorro no espaço pet" width="960" height="540" loading="lazy"></figure>
+          <div class="tour-panel">
+            <p class="tour-count" aria-hidden="true"><b>01</b> / 05</p>
+            <div class="tour-words"><h3>Quiosques com churrasqueira e espaço gourmet</h3><p>Lugar para o churrasco de domingo e para receber a família toda.</p></div>
+            <div class="tour-words"><h3>Salão de festas e brinquedoteca</h3><p>Aniversário e encontro de família dentro do clube, com um canto só das crianças.</p></div>
+            <div class="tour-words"><h3>Beach tennis e mini quadra poliesportiva</h3><p>Quadra de areia e quadra para jogar bola no fim da tarde, sem pegar a estrada.</p></div>
+            <div class="tour-words"><h3>Playground e academia ao ar livre</h3><p>Brinquedos para os pequenos e aparelhos de ginástica no meio do verde.</p></div>
+            <div class="tour-words"><h3>Espaço pet, espaço zen e trilha do pomar</h3><p>Um espaço para o cachorro, um canto de descanso e uma caminhada entre as árvores do pomar.</p></div>
+          </div>
+          <span class="tag-ilu">Perspectivas ilustrativas</span>
+        </div>
       </div>
     </div>
   </section>
@@ -132,7 +131,7 @@
         <h2 class="sec-h" id="h-seg">Segurança para comprar, sossego para aproveitar</h2>
         <a class="btn btn-main" data-msg="Olá! Vim pelo site e quero conhecer as condições do Quinta das Alamandas, em Monte Sião." data-assunto="Quinta das Alamandas" href="mailto:contato@grupowbrito.com.br?subject=Quinta%20das%20Alamandas">Quero conhecer as condições</a>
       </div>
-      <div class="difs">
+      <div class="difs" data-in>
         <div><b>118</b><h3>Lotes com matrícula própria</h3><p>Loteamento registrado no Registro de Imóveis de Monte Sião e aprovado pela Prefeitura.</p></div>
         <div><b>24<small> h</small></b><h3>Monitoramento</h3><p>Totem com câmeras que os proprietários acessam.</p></div>
         <div><b>11.700<small> m²</small></b><h3>Área verde</h3><p>Verde e área de preservação dentro do próprio loteamento.</p></div>
@@ -155,19 +154,7 @@
     </div>
   </section>
 
-  <!-- 6. O vídeo do projeto -->
-  <section class="screen band-white filme" id="filme" aria-labelledby="h-filme">
-    <div class="wrap duo">
-      <div>
-        <span class="eyebrow">O projeto em vídeo</span>
-        <h2 class="sec-h" id="h-filme">Um passeio pelo clube</h2>
-        <p class="intro">Em 30 segundos, o clube como foi pensado: da entrada ao salão de festas.</p>
-      </div>
-      <video controls playsinline preload="none" poster="../img/quinta/filme-capa.jpg" aria-label="Vídeo ilustrativo do projeto do Quinta das Alamandas"><source src="../film/quinta.mp4" type="video/mp4"></video>
-    </div>
-  </section>
-
-  <!-- 7. Fechamento -->
+  <!-- 6. Fechamento -->
   <section class="screen band-campo fecho" id="contato" aria-labelledby="h-fim">
     <div class="wrap duo">
       <div>
@@ -192,6 +179,12 @@
 </footer>
 
 <a class="wa-float" hidden data-msg="Olá! Vim pelo site e quero conhecer as condições do Quinta das Alamandas, em Monte Sião." href="mailto:contato@grupowbrito.com.br" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.4.1.1.1.8-.2 1.5Z"/></svg></a>
+
+<!-- Vídeo de 30 segundos do projeto: abre pelo botão "Assistir ao vídeo" da capa (js/site.js, parte 10) -->
+<dialog class="filme-dlg" id="filme" aria-label="Vídeo do Quinta das Alamandas">
+  <button class="filme-x" type="button" data-fecha>Fechar</button>
+  <video controls playsinline preload="none" data-poster="../img/quinta/filme-capa.jpg"><source src="../film/quinta.mp4" type="video/mp4"></video>
+</dialog>
 
 <script src="../js/config.js"></script>
 <script src="../js/site.js"></script>

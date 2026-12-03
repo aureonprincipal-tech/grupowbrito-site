@@ -44,7 +44,17 @@ Todos os botões de contato abrem o WhatsApp com a mensagem já escrita, aparece
 2. Mantenha o formato deitado e a largura perto de 2000 px, em JPG.
 3. Se a foto for real, e não perspectiva, troque também a etiqueta "Perspectiva ilustrativa" na página.
 
-Fotos do Quinta: `capa` (computador), `capa-celular` (celular e página do grupo), `quiosque`, `gourmet`, `playground`, `beach-tennis`, `pet`, `salao`, `brinquedoteca`, `academia`, `quadra`, `aerea`, `filme-capa` (capa do vídeo), `monte-siao`, `obra-1` e `obra-2`. O vídeo do clube é `film/quinta.mp4`.
+Fotos do Quinta: `capa` (computador), `capa-celular` (celular e página do grupo), `clube-1` a `clube-5` (os capítulos do clube), `aerea`, `filme-capa` (capa do vídeo de 30 segundos), `monte-siao`, `obra-1` e `obra-2`.
+
+Vídeos do Quinta, todos em `film/`:
+
+| Arquivo | Onde aparece |
+| --- | --- |
+| `capa.mp4` e `capa-celular.mp4` | Capa em movimento (15 segundos em loop). O vertical vai para o celular em pé. |
+| `clube-1.mp4` a `clube-5.mp4` | Passeio pelo clube: cada capítulo toca o seu vídeo de 5 segundos quando aparece. |
+| `quinta.mp4` | Vídeo de 30 segundos que abre no botão "Assistir ao vídeo". |
+
+Para trocar um capítulo do clube, troque juntos o vídeo (`film/clube-N.mp4`) e a foto (`img/quinta/clube-N.jpg`, que é o primeiro quadro do vídeo). Quem pediu menos movimento no aparelho ou economia de dados vê só as fotos.
 
 Toda imagem ilustrativa do Quinta precisa do aviso do rodapé: "Imagens meramente ilustrativas. Perspectiva artística do projeto: pessoas, móveis e paisagismo são sugestão e podem mudar."
 
