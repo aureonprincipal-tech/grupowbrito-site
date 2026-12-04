@@ -225,6 +225,16 @@ a:hover .go::after,a.go:hover::after{transform:translateX(4px)}
   .screen{min-height:0;padding-block:64px;scroll-margin-top:calc(var(--head) - 36px)}
   .screen.feature{min-height:580px}
   .top-logo img{height:34px}
+  /* área de toque de uns 45px nos links de texto, sem mudar o desenho */
+  .go,.lnk{position:relative}
+  .go::before,.lnk::before{content:"";position:absolute;inset:-12px -8px}
+  .tag-ilu{font-size:11px}
+  /* nos cartões o selo vai para a esquerda: o botão do WhatsApp cobre o canto direito */
+  .pcard .tag-ilu{right:auto;left:16px}
+  /* texto do cartão legível mesmo quando a foto é clara */
+  .pcard::before{background:linear-gradient(180deg,rgba(9,14,11,.88) 0%,rgba(9,14,11,.66) 42%,rgba(9,14,11,.2) 68%,rgba(9,14,11,0) 82%)}
+  /* o rodapé termina acima do botão do WhatsApp */
+  .com-wa .foot{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
