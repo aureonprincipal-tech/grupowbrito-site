@@ -100,7 +100,7 @@ a:hover .go::after,a.go:hover::after{transform:translateX(4px)}
 .venda .logo-q{display:block;width:clamp(180px,16vw,240px);height:auto;margin:22px 0 6px}
 .venda .sec-h{max-width:16ch}
 .venda-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:16px 40px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
-.venda-nums b{display:block;font:750 clamp(28px,2.6vw,36px)/1 var(--display);font-stretch:104%}
+.venda-nums b{display:block;font:750 clamp(28px,2.6vw,36px)/1 var(--display);font-stretch:104%;white-space:nowrap}
 .venda-nums small{font-size:.5em;font-weight:600}
 .venda-nums span{display:block;font-size:14.5px;color:var(--muted);margin-top:6px}
 .venda .acts{align-items:center;gap:16px 26px}
@@ -110,7 +110,7 @@ a:hover .go::after,a.go:hover::after{transform:translateX(4px)}
 .venda-foto:hover img,.venda-foto:hover video{transform:scale(1.03)}
 .pill{position:absolute;top:14px;left:14px;font:600 12.5px/1 var(--body);padding:7px 11px;border-radius:999px;background:var(--green-soft);color:var(--green-d)}
 .pill.soon{background:var(--warn-soft);color:var(--warn)}
-@media (max-width:520px){.venda-nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}}
+@media (max-width:520px){.venda-nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}.venda-nums>div:first-child{grid-column:1/-1}}
 @media (max-width:860px){.venda{grid-template-columns:minmax(0,1fr)}.venda-foto{order:-1;aspect-ratio:4/3;max-height:none}}
 
 /* projetos do grupo: vitrine de vídeos e perspectivas, sem ficha de produto */
